@@ -8,25 +8,59 @@
 <meta property="og:url" content="https://precodorei.com.br/cursos/curso-ar-condicionado-automotivo/"><meta property="og:image" content="https://precodorei.com.br/coroa.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary">
 <link rel="icon" href="../../coroa.png"><meta name="theme-color" content="#2A1745">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <style>
 :root{--noite:#2A1745;--ouro:#E2B23C;--fundo:#F6F3FA;--cartao:#fff;--tinta:#1E1530;--suave:#5E5374;--linha:#E4DDEF}
 @media (prefers-color-scheme:dark){:root{--fundo:#150C24;--cartao:#22163A;--tinta:#F2EDF9;--suave:#B4A9C8;--linha:#382A55}}
-*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,sans-serif;background:var(--fundo);color:var(--tinta)}
-.miolo{max-width:760px;margin:0 auto;padding:0 16px}header{background:var(--noite);color:#fff;padding:14px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif;background:var(--fundo);color:var(--tinta)}
+a{color:inherit}.miolo{max-width:760px;margin:0 auto;padding:0 16px}header{background:var(--noite);color:#fff;padding:14px 0}
 header a{color:#fff;text-decoration:none;font-weight:800;display:inline-flex;gap:8px;align-items:center}
-.trilha{font-size:14px;color:var(--suave);margin:16px 0 0}.trilha a{color:inherit}
-h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:8px 0}h2{font-size:20px;margin:26px 0 6px}
-.intro{color:var(--suave)}ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
-.ver{display:block;text-align:center;background:var(--ouro);color:#1E1530;font-weight:800;font-size:19px;border-radius:12px;
-padding:15px;text-decoration:none;margin:22px 0 6px}.nota{font-size:14px;color:var(--suave);text-align:center;margin:0}
-.lista{list-style:none;padding:0;display:grid;gap:12px;margin:20px 0}
-.lista a{display:block;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;
-color:var(--tinta);text-decoration:none}.lista strong{display:block;font-size:18px}.lista span{color:var(--suave);font-size:15px}
+body.natal header{border-bottom:5px solid;border-image:repeating-linear-gradient(90deg,#C8102E 0 18px,#fff 18px 36px,#1B6B45 36px 54px,#fff 54px 72px) 5}
+.trilha{font-size:14px;color:var(--suave);margin:16px 0 0}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:8px 0;letter-spacing:-.02em}h2{font-size:21px;margin:26px 0 6px}
+.intro{color:var(--suave);max-width:62ch}ul.pontos{list-style:none;padding:0;margin:8px 0}
+ul.pontos li{margin:7px 0;padding-left:30px;position:relative}
+ul.pontos li::before{content:"✓";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--ouro);
+color:#2A1745;font-weight:800;font-size:13px;display:grid;place-items:center}
+.caixa{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:6px 20px 16px;margin:18px 0}
+.capa{display:flex;gap:16px;align-items:center;margin:14px 0 4px}
+.capa .em{font-size:44px;width:84px;height:84px;flex:none;display:grid;place-items:center;border-radius:20px;background:rgba(226,178,60,.22)}
+.ver{display:block;text-align:center;background:var(--ouro);color:#1E1530;font-weight:800;font-size:20px;border-radius:14px;
+padding:17px;text-decoration:none;margin:22px 0 8px;box-shadow:0 10px 22px rgba(226,178,60,.35);transition:transform .15s ease}
+.ver:hover{transform:translateY(-2px)}body.natal .ver.noel-b{background:#C8102E;color:#fff;box-shadow:0 10px 22px rgba(200,16,46,.32)}
+.nota{font-size:14px;color:var(--suave);text-align:center;margin:0}
+.prazo{display:inline-block;background:#C8102E;color:#fff;font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px}
 .zap{display:inline-block;background:#1FA855;color:#fff;font-weight:800;border-radius:10px;padding:10px 16px;text-decoration:none}
-footer{color:var(--suave);font-size:13px;padding:24px 0 40px}footer a{color:inherit}
-</style></head><body>
+footer{color:var(--suave);font-size:13px;padding:24px 0 40px}
+
+.noel{display:grid;gap:14px;align-items:center;background:linear-gradient(135deg,#C8102E,#7C0A1C);color:#fff;border-radius:22px;
+padding:22px;margin:22px 0 8px;text-decoration:none;box-shadow:0 14px 30px rgba(124,10,28,.28)}
+@media (min-width:700px){.noel{grid-template-columns:auto 1fr auto;padding:26px 30px;gap:22px}}
+.noel .cara{font-size:68px;line-height:1}
+.noel small{display:inline-block;background:#E2B23C;color:#2A1745;font-weight:800;border-radius:999px;padding:3px 11px;font-size:13px}
+.noel strong{display:block;font-size:clamp(23px,4.2vw,32px);line-height:1.1;margin:8px 0 6px;letter-spacing:-.01em}
+.noel .txt{color:#FBE3E6;display:block;max-width:52ch}
+.noel .ir{background:#fff;color:#B00D26;font-weight:800;border-radius:999px;padding:13px 22px;text-align:center;white-space:nowrap}
+.cursos-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:24px 0 10px;flex-wrap:wrap}
+.cursos-t h2{margin:0;font-size:clamp(23px,3.3vw,31px);letter-spacing:-.02em;line-height:1.1}
+.cursos-t p{margin:4px 0 0;color:var(--suave)}.cursos-t a{font-weight:700;white-space:nowrap}
+.trilho{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x proximity}
+.grade-cursos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:6px 0 24px}
+.curso{flex:none;width:232px;scroll-snap-align:start;background:var(--cartao);border:1px solid var(--linha);border-radius:16px;
+padding:16px;text-decoration:none;color:var(--tinta);display:flex;flex-direction:column;gap:8px;transition:transform .15s ease,box-shadow .15s ease}
+.grade-cursos .curso{width:auto}
+.curso:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(42,23,69,.16)}
+.curso .em{font-size:32px;width:58px;height:58px;display:grid;place-items:center;border-radius:14px;background:rgba(226,178,60,.22)}
+.curso strong{font-size:17px;line-height:1.22}
+.curso .txt{color:var(--suave);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.curso .ir{margin-top:auto;font-weight:800;color:#8A6410}
+@media (prefers-color-scheme:dark){.curso .ir{color:#E2B23C}}
+
+</style></head><body class="natal">
 <header><div class="miolo"><a href="../../"><img src="../../coroa.png" alt="" width="30" height="30">Preço do Rei</a></div></header>
-<main class="miolo"><p class="trilha"><a href="../../">Início</a> › <a href="../">Cursos</a> › Curso de Ar-condicionado Automotivo e Agrícola</p><h1>Aprenda a consertar ar-condicionado de carro</h1><p class="intro">Curso de Ar-condicionado Automotivo e Agrícola</p><p>Curso online de manutenção de ar-condicionado automotivo e agrícola, com passo a passo em vídeo e suporte direto com o professor Giliard.</p><a class="ver" href="https://kiwify.app/4medKIu?afid=K41cG6rO" rel="sponsored nofollow noopener">Ver na página oficial</a><p class="nota">Valor e condições atuais em gltreinamentos.com</p><h2>Para quem é</h2><ul><li>Mecânicos e eletricistas que querem oferecer mais um serviço na oficina</li><li>Quem quer consertar o próprio carro</li><li>Quem quer começar na área, mesmo sem experiência</li></ul><h2>O que você recebe</h2><ul><li>Aulas gravadas para ver quantas vezes quiser</li><li>Aulas ao vivo</li><li>Ferramentas necessárias e como usar</li><li>Suporte diário pelo WhatsApp</li></ul><a class="ver" href="https://kiwify.app/4medKIu?afid=K41cG6rO" rel="sponsored nofollow noopener">Ver na página oficial</a><p class="nota">Valor e condições atuais em gltreinamentos.com</p><p style="margin-top:26px"><a class="zap" href="https://wa.me/?text=Aprenda%20a%20consertar%20ar-condicionado%20de%20carro%20%F0%9F%91%91%20https%3A//precodorei.com.br/cursos/curso-ar-condicionado-automotivo/" target="_blank" rel="noopener">Mandar para alguém no WhatsApp</a></p><p><a href="../">Ver outros cursos →</a></p></main>
+<main class="miolo"><p class="trilha"><a href="../../">Início</a> › <a href="../">Cursos</a> › Curso de Ar-condicionado Automotivo e Agrícola</p><div class="capa"><span class="em">❄️</span><div><h1>Aprenda a consertar ar-condicionado de carro</h1></div></div><p class="intro"><strong>Curso de Ar-condicionado Automotivo e Agrícola.</strong> Curso online de manutenção de ar-condicionado automotivo e agrícola, com passo a passo em vídeo e suporte direto com o professor Giliard.</p><a class="ver" href="https://kiwify.app/4medKIu?afid=K41cG6rO" rel="sponsored nofollow noopener">Ver na página oficial →</a><p class="nota">Valor e condições atuais em gltreinamentos.com</p><div class="caixa"><h2>Para quem é</h2><ul class="pontos"><li>Mecânicos e eletricistas que querem oferecer mais um serviço na oficina</li><li>Quem quer consertar o próprio carro</li><li>Quem quer começar na área, mesmo sem experiência</li></ul></div><div class="caixa"><h2>O que você recebe</h2><ul class="pontos"><li>Aulas gravadas para ver quantas vezes quiser</li><li>Aulas ao vivo</li><li>Ferramentas necessárias e como usar</li><li>Suporte diário pelo WhatsApp</li></ul></div><a class="ver" href="https://kiwify.app/4medKIu?afid=K41cG6rO" rel="sponsored nofollow noopener">Ver na página oficial →</a><p class="nota">Valor e condições atuais em gltreinamentos.com</p><p style="margin-top:26px"><a class="zap" href="https://wa.me/?text=Aprenda%20a%20consertar%20ar-condicionado%20de%20carro%20%F0%9F%91%91%20https%3A//precodorei.com.br/cursos/curso-ar-condicionado-automotivo/" target="_blank" rel="noopener">Mandar para alguém no WhatsApp</a></p><div class="cursos-t"><h2>Veja também</h2><a href="../">Todos os cursos →</a></div><div class="trilho"><a class="curso" href="../curso-de-videos-com-ia/"><span class="em">🎬</span><strong>Crie vídeos com IA sem aparecer</strong><span class="txt">Curso do zero ao avançado para criar animações, comerciais e vídeos para YouTube, TikTok e Instagram com inteligência artificial, sem câmera e sem equipamento caro.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="../curso-filmes-com-ia/"><span class="em">🎥</span><strong>Transforme uma ideia em filme com IA</strong><span class="txt">Curso do Jhony Stark com 23 aulas em vídeo para criar vídeos cinematográficos com inteligência artificial, sem câmera, sem elenco e sem estúdio.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="../curso-software-de-celular/"><span class="em">📱</span><strong>Aprenda a destravar e restaurar celulares</strong><span class="txt">Curso completo de manutenção de software para Android e iPhone, do básico ao avançado: diagnóstico, hard reset, firmware, restauração e recuperação.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="../cursos-de-conserto-de-celular/"><span class="em">🔧</span><strong>Todos os cursos de reparo de placa em uma assinatura</strong><span class="txt">Assinatura anual com todos os cursos do Cristiano Infocell JK: leitura de esquema elétrico, reparo de CPU, fonte de bancada, reballing e reparo de placas.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="../curso-jogo-americano/"><span class="em">🧵</span><strong>Faça jogos americanos com acabamento de ateliê</strong><span class="txt">Curso de costura para fazer jogos americanos e capas de sousplat com acabamento profissional usando máquina doméstica.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="../desafio-virada-financeira/"><span class="em">💰</span><strong>14 dias para organizar o dinheiro em 2027</strong><span class="txt">Um desafio de 14 dias para entender para onde o dinheiro vai, criar o hábito de controlar os gastos e sair das dívidas.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="../rainha-da-casa/"><span class="em">🏠</span><strong>Casa em ordem sem passar o dia limpando</strong><span class="txt">Você responde um diagnóstico de 1 minuto sobre a rotina da casa e recebe um plano para manter tudo em ordem.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="../resumos-para-concursos/"><span class="em">📚</span><strong>Resumos prontos para revisar o edital</strong><span class="txt">Resumos esquematizados para concursos públicos, do Direito a AFO, Contabilidade e Raciocínio Lógico, divididos em tópicos curtos para revisar em poucos minutos.</span><span class="ir">Ver detalhes →</span></a></div></main>
 <footer><div class="miolo"><p>#publi · Preço sujeito a alteração. Este é um conteúdo de divulgação: se você comprar pelo botão, o Preço do Rei pode
 receber comissão, sem custo a mais para você. A venda, o acesso e a garantia são do produtor do curso.</p></div></footer>
 </body></html>

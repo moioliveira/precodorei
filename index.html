@@ -139,9 +139,61 @@ body{overflow-x:hidden}
 .flutuante{position:fixed;right:16px;bottom:16px;z-index:9;box-shadow:0 8px 24px rgba(31,168,85,.35)}
 @media (min-width:900px){.flutuante{display:none}}
 [hidden]{display:none!important}
+
+/* confiança, selo de desconto e acabamento dos cartões */
+.selos{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:#DCD2EE;font-size:15px}
+.selos li::before{content:"✓ ";color:var(--ouro);font-weight:800}
+.oferta{transition:transform .15s ease,box-shadow .15s ease}
+.oferta:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(42,23,69,.16)}
+.oferta .foto{position:relative}
+.selo{position:absolute;left:8px;top:8px;background:#C8102E;color:#fff;font-weight:800;font-size:13px;padding:3px 9px;border-radius:999px}
+.ver{background:var(--ouro);color:var(--noite)}
+.ver:hover{filter:brightness(1.06)}
+
+.noel{display:grid;gap:14px;align-items:center;background:linear-gradient(135deg,#C8102E,#7C0A1C);color:#fff;border-radius:22px;
+padding:22px;margin:22px 0 8px;text-decoration:none;box-shadow:0 14px 30px rgba(124,10,28,.28)}
+@media (min-width:700px){.noel{grid-template-columns:auto 1fr auto;padding:26px 30px;gap:22px}}
+.noel .cara{font-size:68px;line-height:1}
+.noel small{display:inline-block;background:#E2B23C;color:#2A1745;font-weight:800;border-radius:999px;padding:3px 11px;font-size:13px}
+.noel strong{display:block;font-size:clamp(23px,4.2vw,32px);line-height:1.1;margin:8px 0 6px;letter-spacing:-.01em}
+.noel .txt{color:#FBE3E6;display:block;max-width:52ch}
+.noel .ir{background:#fff;color:#B00D26;font-weight:800;border-radius:999px;padding:13px 22px;text-align:center;white-space:nowrap}
+.cursos-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:24px 0 10px;flex-wrap:wrap}
+.cursos-t h2{margin:0;font-size:clamp(23px,3.3vw,31px);letter-spacing:-.02em;line-height:1.1}
+.cursos-t p{margin:4px 0 0;color:var(--suave)}.cursos-t a{font-weight:700;white-space:nowrap}
+.trilho{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x proximity}
+.grade-cursos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:6px 0 24px}
+.curso{flex:none;width:232px;scroll-snap-align:start;background:var(--cartao);border:1px solid var(--linha);border-radius:16px;
+padding:16px;text-decoration:none;color:var(--tinta);display:flex;flex-direction:column;gap:8px;transition:transform .15s ease,box-shadow .15s ease}
+.grade-cursos .curso{width:auto}
+.curso:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(42,23,69,.16)}
+.curso .em{font-size:32px;width:58px;height:58px;display:grid;place-items:center;border-radius:14px;background:rgba(226,178,60,.22)}
+.curso strong{font-size:17px;line-height:1.22}
+.curso .txt{color:var(--suave);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.curso .ir{margin-top:auto;font-weight:800;color:#8A6410}
+@media (prefers-color-scheme:dark){.curso .ir{color:#E2B23C}}
+
+
+/* Natal (ligado sozinho até 25/12) */
+.faixa{background:#C8102E;color:#fff;text-align:center;font-weight:700;padding:9px 12px;font-size:15px}
+.faixa a{color:#fff;margin-left:6px;white-space:nowrap}
+body.natal .topo{border-bottom:5px solid;border-image:repeating-linear-gradient(90deg,#C8102E 0 18px,#fff 18px 36px,#1B6B45 36px 54px,#fff 54px 72px) 5}
+body.natal .destaque{background:linear-gradient(180deg,#0E3B2B,#17583E);position:relative;overflow:hidden}
+body.natal .destaque .miolo{position:relative}
+body.natal .destaque::before{content:"";position:absolute;inset:-200px 0 0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(circle,#fff 1.6px,transparent 2px),radial-gradient(circle,#fff 1.1px,transparent 1.6px),radial-gradient(circle,#fff 2.2px,transparent 2.8px);
+  background-size:130px 130px,90px 90px,210px 210px;background-position:0 0,40px 60px,90px 20px;animation:neve 16s linear infinite}
+@keyframes neve{to{transform:translateY(200px)}}
+body.natal .destaque p.sub,body.natal .selos{color:#D9EFE3}
+body.natal .rei .etiqueta::before{background:#17583E}
+body.natal .guia{background:#0E3B2B;border-color:var(--ouro)}
+body.natal .guia:first-child{background:#C8102E;color:#fff;border-color:#C8102E}
+body.natal .convite{background:linear-gradient(135deg,#0E3B2B,#17583E)}
+body.natal .convite p{color:#D9EFE3}
 </style>
 </head>
-<body>
+<body class="natal">
+<div class="faixa">🎄 Faltam 9 dias para o Natal.<a href="presentes-de-natal-ate-50-reais/">Ver ideias de presente →</a></div>
 <header class="topo">
   <div class="miolo">
     <a class="marca" href="./"><img src="coroa.png" alt="" width="38" height="38">Preço do Rei</a>
@@ -152,13 +204,14 @@ body{overflow-x:hidden}
 <section class="destaque">
   <div class="miolo">
     <div>
-      <h1>Achadinhos com preço de rei.</h1>
-      <p class="sub">Todo dia escolhemos ofertas bem avaliadas da Shopee, do Mercado Livre e da Amazon. Você compra direto na loja, pelo mesmo preço.</p>
+      <h1>Natal com preço de rei.</h1>
+      <p class="sub">Presentes e achadinhos bem avaliados da Shopee, do Mercado Livre e da Amazon, escolhidos todo dia. Você compra direto na loja, pelo mesmo preço.</p>
       <div class="canais">
         <a class="btn btn-zap so-zap" href="https://whatsapp.com/channel/0029VbDtURN1XqubOpljWO0H" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp</a>
         <a class="btn btn-tg" href="https://t.me/precodorei" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Telegram</a>
         <a class="btn btn-ig" href="https://www.instagram.com/precodorei/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>@precodorei</a>
       </div>
+      <ul class="selos"><li>Compra direto na loja oficial</li><li>Só produto bem avaliado</li><li>Preço conferido todo dia</li></ul>
     </div>
     <a class="rei" id="rei" href="#" target="_blank" rel="sponsored noopener" hidden>
       <img id="rei-img" alt="">
@@ -170,6 +223,8 @@ body{overflow-x:hidden}
 <nav class="guias" aria-label="Listas especiais">
   <div class="miolo"><a class="guia" href="cursos/">🎓 Cursos online</a><a class="guia" href="black-friday/">Black Friday 2026</a><a class="guia" href="presentes-de-natal-ate-50-reais/">Presentes até R$ 50</a><a class="guia" href="presentes-de-natal-ate-100-reais/">Presentes até R$ 100</a><a class="guia" href="presentes-de-natal-ate-200-reais/">Presentes até R$ 200</a><a class="guia" href="ofertas-ate-30-reais/">Achadinhos até R$ 30</a></div>
 </nav>
+
+<section class="miolo" aria-labelledby="cursos-t"><a class="noel" href="cursos/video-do-papai-noel/"><span class="cara">🎅</span><span><small>🎄 Especial de Natal · Faltam 8 dias</small><strong>O Papai Noel chama seu filho pelo nome</strong><span class="txt">Um vídeo em que o Papai Noel fala o nome da criança e comenta o presente que ela quer. Você preenche os dados e recebe o vídeo pela internet.</span></span><span class="ir">Quero ver →</span></a><div class="cursos-t"><div><h2 id="cursos-t">🎓 Cursos online escolhidos</h2><p>Aprenda uma habilidade nova sem sair de casa.</p></div><a href="cursos/">Ver todos os cursos →</a></div><div class="trilho"><a class="curso" href="cursos/curso-de-videos-com-ia/"><span class="em">🎬</span><strong>Crie vídeos com IA sem aparecer</strong><span class="txt">Curso do zero ao avançado para criar animações, comerciais e vídeos para YouTube, TikTok e Instagram com inteligência artificial, sem câmera e sem equipamento caro.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="cursos/curso-filmes-com-ia/"><span class="em">🎥</span><strong>Transforme uma ideia em filme com IA</strong><span class="txt">Curso do Jhony Stark com 23 aulas em vídeo para criar vídeos cinematográficos com inteligência artificial, sem câmera, sem elenco e sem estúdio.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="cursos/curso-software-de-celular/"><span class="em">📱</span><strong>Aprenda a destravar e restaurar celulares</strong><span class="txt">Curso completo de manutenção de software para Android e iPhone, do básico ao avançado: diagnóstico, hard reset, firmware, restauração e recuperação.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="cursos/cursos-de-conserto-de-celular/"><span class="em">🔧</span><strong>Todos os cursos de reparo de placa em uma assinatura</strong><span class="txt">Assinatura anual com todos os cursos do Cristiano Infocell JK: leitura de esquema elétrico, reparo de CPU, fonte de bancada, reballing e reparo de placas.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="cursos/curso-jogo-americano/"><span class="em">🧵</span><strong>Faça jogos americanos com acabamento de ateliê</strong><span class="txt">Curso de costura para fazer jogos americanos e capas de sousplat com acabamento profissional usando máquina doméstica.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="cursos/desafio-virada-financeira/"><span class="em">💰</span><strong>14 dias para organizar o dinheiro em 2027</strong><span class="txt">Um desafio de 14 dias para entender para onde o dinheiro vai, criar o hábito de controlar os gastos e sair das dívidas.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="cursos/rainha-da-casa/"><span class="em">🏠</span><strong>Casa em ordem sem passar o dia limpando</strong><span class="txt">Você responde um diagnóstico de 1 minuto sobre a rotina da casa e recebe um plano para manter tudo em ordem.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="cursos/curso-ar-condicionado-automotivo/"><span class="em">❄️</span><strong>Aprenda a consertar ar-condicionado de carro</strong><span class="txt">Curso online de manutenção de ar-condicionado automotivo e agrícola, com passo a passo em vídeo e suporte direto com o professor Giliard.</span><span class="ir">Ver detalhes →</span></a><a class="curso" href="cursos/resumos-para-concursos/"><span class="em">📚</span><strong>Resumos prontos para revisar o edital</strong><span class="txt">Resumos esquematizados para concursos públicos, do Direito a AFO, Contabilidade e Raciocínio Lógico, divididos em tópicos curtos para revisar em poucos minutos.</span><span class="ir">Ver detalhes →</span></a></div></section>
 
 <nav class="barra" aria-label="Filtrar ofertas">
   <div class="miolo">
@@ -211,7 +266,7 @@ body{overflow-x:hidden}
 <footer class="rodape">
   <div class="miolo">
     <p>#publi · Preço sujeito a alteração.</p>
-    <p>Como Associado da Amazon, eu ganho com compras qualificadas. Os preços foram vistos em 16/12/2026 às 18h14 e podem mudar na loja. Compra, entrega e troca são feitas pela própria loja.</p>
+    <p>Como Associado da Amazon, eu ganho com compras qualificadas. Os preços foram vistos em 16/12/2026 às 18h39 e podem mudar na loja. Compra, entrega e troca são feitas pela própria loja.</p>
     <p>Instagram <a href="https://www.instagram.com/precodorei/">@precodorei</a> e Telegram <a href="https://t.me/precodorei">t.me/precodorei</a>.</p>
     <nav aria-label="Ofertas por categoria"><p>Ofertas por categoria: <a href="casa-e-cozinha/">Casa e cozinha</a> · <a href="tecnologia/">Tecnologia</a> · <a href="beleza/">Beleza</a> · <a href="ferramentas/">Ferramentas</a> · <a href="pets/">Pets</a> · <a href="bebe-e-crianca/">Bebê e criança</a> · <a href="moda-e-esporte/">Moda e esporte</a></p></nav>
   </div>
@@ -266,7 +321,7 @@ body{overflow-x:hidden}
   const cartao = p => {
     const o = off(p);
     return `<article class="oferta">
-      <a class="foto" href="${esc(p.link)}" target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true">${p.img ? `<img loading="lazy" src="${esc(p.img)}" alt="">` : ""}</a>
+      <a class="foto" href="${esc(p.link)}" target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true">${p.img ? `<img loading="lazy" src="${esc(p.img)}" alt="">` : ""}${o >= 10 ? `<span class="selo">-${o}%</span>` : ""}</a>
       <div class="corpo">
         <p class="loja"><span>${LOJA[p.loja] || esc(p.loja)}</span>${p.nota ? `<span>★ ${String(p.nota).replace(".", ",")}</span>` : ""}</p>
         <h3>${esc(p.nome)}</h3>
@@ -276,6 +331,16 @@ body{overflow-x:hidden}
           <a class="btn zapito" href="https://wa.me/?text=${encodeURIComponent(`🔥 ${p.nome}\nPor ${brl(p.preco)} ${NA[p.loja] || ""}\n${p.curto}`)}" target="_blank" rel="noopener" aria-label="Enviar esta oferta no WhatsApp">${icone}</a>
         </div>
       </div></article>`;
+  };
+
+  // Rodízio: a cada hora e a cada visita o topo muda. Gira em blocos de 8 dentro das 96 melhores de cada loja
+  // (quem está no fim do ranking não sobe para o topo).
+  let visitas = 0;
+  try { visitas = (+localStorage.getItem("pdr-visitas") || 0) + 1; localStorage.setItem("pdr-visitas", visitas); } catch (e) {}
+  const TURNO = Math.floor(Date.now() / 36e5) + visitas;
+  const rodar = fila => {
+    const faixa = Math.min(fila.length, 96), k = faixa >= 16 ? (TURNO * 8) % faixa : 0;
+    return [...fila.slice(k, faixa), ...fila.slice(0, k), ...fila.slice(faixa)];
   };
 
   const ordenar = (a, b) => est.ordem === "desconto" ? off(b) - off(a) : est.ordem === "menor" ? a.preco - b.preco
@@ -293,7 +358,7 @@ body{overflow-x:hidden}
       && (!termo || p.busca.includes(termo)));
     if (est.ordem === "destaque") {  // mistura as lojas para a vitrine não ficar com uma loja só no topo
       const filas = {}; achados.forEach(p => (filas[p.loja] ||= []).push(p));
-      const ordem = Object.values(filas); achados.length = 0;
+      const ordem = Object.values(filas).map(rodar); achados.length = 0;
       for (let i = 0; ordem.some(f => i < f.length); i++) ordem.forEach(f => f[i] && achados.push(f[i]));
     } else achados.sort(ordenar);
     const titulo = lista.nome + (est.loja ? ` ${NA[est.loja]}` : "");
@@ -318,9 +383,10 @@ body{overflow-x:hidden}
   };
   window.addEventListener("hashchange", () => { lerUrl(); atualizar(); });
 
-  // maior desconto do dia (entre as bem colocadas no ranking)
-  const rei = P.filter(p => p.img && off(p) >= 20 && off(p) <= 60 && (p.nota || 0) >= 4.6)
-    .sort((a, b) => off(b) * (b.nota || 4.6) - off(a) * (a.nota || 4.6))[0];
+  // destaque: um dos 8 maiores descontos bem avaliados, em rodízio
+  const reis = P.filter(p => p.img && off(p) >= 20 && off(p) <= 60 && (p.nota || 0) >= 4.6)
+    .sort((a, b) => off(b) * (b.nota || 4.6) - off(a) * (a.nota || 4.6)).slice(0, 8);
+  const rei = reis[TURNO % (reis.length || 1)];
   if (rei) {
     const r = document.getElementById("rei");
     r.href = rei.link; r.hidden = false;
